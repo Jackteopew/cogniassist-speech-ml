@@ -1,0 +1,75 @@
+============================================================
+  Retrain with cleaned features
+============================================================
+Loaded  : 130 files, 255 features
+Dropped : 3 features ['num_pauses', 'max_pause_dur', 'f0_std']
+Kept    : 252 features
+
+Split   : 86 train / 22 val / 22 test files
+
+=== Training models ===
+
+  Ridge
+    Train  MAE=0.023  R²=0.999
+    Val    MAE=0.844  R²=0.179
+    [WARN] R² gap 0.82 — slight overfit
+
+  Random Forest
+    Train  MAE=0.308  R²=0.886
+    Val    MAE=0.715  R²=0.401
+    [WARN] R² gap 0.49 — slight overfit
+
+  XGBoost (prev best params)
+    Train  MAE=0.047  R²=0.995
+    Val    MAE=0.629  R²=0.548
+    [WARN] R² gap 0.45 — slight overfit
+
+=== Quick retune on clean features (focused grid) ===
+Testing 288 combos × 5-fold GroupKFold...
+Best CV MAE: 0.6417
+Best params: {'max_depth': 4, 'learning_rate': 0.1, 'n_estimators': 150, 'subsample': 0.9, 'colsample_bytree': 0.6, 'reg_alpha': 0.5, 'min_child_weight': 3}
+
+=== TEST SET RESULTS (clean features) ===
+  MAE  : 0.726   (was 0.551)
+  RMSE : 0.895   (was 0.709)
+  R²   : 0.150   (was 0.466)
+
+  MAE improvement : -0.175
+  R²  improvement : -0.316
+
+============================================================
+  RETRAIN REPORT — CLEAN FEATURES
+============================================================
+Features dropped   : ['num_pauses', 'max_pause_dur', 'f0_std']
+Feature dims before: 255
+Feature dims after : 252
+
+Test set comparison
+--------------------
+              Before   After   Change
+  MAE         0.551    0.726   -0.175
+  RMSE        0.709    0.895   -0.186
+  R²          0.466    0.150   -0.316
+
+Best params (clean)
+--------------------
+  max_depth: 4
+  learning_rate: 0.1
+  n_estimators: 150
+  subsample: 0.9
+  colsample_bytree: 0.6
+  reg_alpha: 0.5
+  min_child_weight: 3
+
+Next step
+----------
+  Add Whisper speech-to-text linguistic features.
+  Expected R² jump: ~0.62–0.68
+============================================================
+
+Saved to C:\Users\raman\Desktop\dementia\output\models
+  X_features_clean.npy
+  feature_names_clean.txt
+  best_model_clean.pkl
+  clean_feature_importance.png
+  retrain_report.txt

@@ -1,0 +1,42 @@
+# ================================================================
+# CogniAssist — keep ALL patient data and models OUT of the repo.
+# This project uses sensitive dementia speech data; only code is
+# published. Never commit transcripts, scores, audio, or models.
+# ================================================================
+
+# ---- Sensitive data: transcripts, scores, labels, features ----
+output/
+transcripts/
+dataset/
+*.wav
+*.npy
+patient_scores.csv
+manifest.csv
+manifest_scored.csv
+transcripts_features.csv
+feature_names_clean.txt
+
+# ---- Trained models (may encode training data) ----
+*.pkl
+*.joblib
+*.keras
+*.h5
+
+# ---- Secrets ----
+.env
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
